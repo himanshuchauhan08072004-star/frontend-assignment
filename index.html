@@ -4,53 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>All work · Workspace</title>
+  <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scrim" id="scrim" hidden></div>
 
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Workspace</div>
+    <nav class="nav" aria-label="Views">
+      <div id="nav-main"></div>
       <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
-
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
+      <div id="nav-clients"></div>
+      <p class="nav-label">Team</p>
+      <div id="nav-team"></div>
     </nav>
+    <div class="side-foot">
+      <button class="nav-item" data-act="settings" type="button"></button>
+      <div class="demo" id="demo">
+        <p class="demo-t">Demo data</p>
+        <div class="seg" role="group" aria-label="Demo data state" id="demo-seg"></div>
+        <p class="demo-n">For review only. Switches the data shown.</p>
+      </div>
+    </div>
   </aside>
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+  <main class="main" id="main">
+    <header class="head">
+      <div class="head-top">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"></button>
+        <p class="crumb" id="crumb"></p>
+        <span class="grow"></span>
+        <span class="asof" id="asof"></span>
+        <time class="today" id="today"></time>
+        <label class="search"><span class="sr">Search jobs</span><span id="search-ic"></span>
+          <input id="search" type="search" placeholder="Search jobs, clients, people" autocomplete="off"><span class="search-n" id="search-n" aria-live="polite"></span><kbd aria-hidden="true">/</kbd></label>
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
+      </div>
+      <h1 id="title">All work</h1>
+      <p class="desc" id="desc"></p>
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <div id="app-error" hidden></div>
+    <section class="card hero" id="pipeline" aria-labelledby="hero-h"></section>
+    <section class="kpis" id="kpis" aria-label="Summary"></section>
+    <section class="insights" id="insights" aria-label="Clients and team"></section>
+    <section class="card attn" id="attention" aria-labelledby="attn-h"></section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <div class="work-head">
+        <h2 id="work-h">Jobs</h2>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+      <div class="toolbar" id="toolbar">
+        <label class="sel"><span>Client</span><select data-filter="client"></select></label>
+        <label class="sel"><span>Status</span><select data-filter="status"></select></label>
+        <label class="sel"><span>Priority</span><select data-filter="priority"></select></label>
+        <label class="sel"><span>Owner</span><select data-filter="owner"></select></label>
+        <label class="sel"><span>Sort by</span><select id="sort">
+          <option value="smart">Needs attention first</option>
+          <option value="due">Due date</option>
+          <option value="priority">Priority</option>
+          <option value="title">Title</option></select></label>
+      </div>
+      <div class="chips" id="chips" aria-label="Active filters"></div>
+      <div class="card table-wrap">
+        <table class="table">
+          <thead><tr>
+            <th scope="col">ID</th><th scope="col">Job</th><th scope="col">Client</th><th scope="col">Brand</th>
+            <th scope="col">Status</th><th scope="col">Priority</th><th scope="col">Owners</th><th scope="col">Due</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" hidden></div>
+      </div>
+    </section>
   </main>
 
   <script type="module" src="app.js"></script>
