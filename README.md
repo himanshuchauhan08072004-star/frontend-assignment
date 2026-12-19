@@ -1,37 +1,53 @@
-# Frontend assignment: "What do I do first?"
+# What do I do first? — All work redesign
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesign of the production studio's **All work** screen (50 jobs, 5 clients). The original gave every job the same weight, so late and blocked work was buried. This version puts the work that needs a decision first.
 
 ![The starting screen](docs/starting-screen.png)
 
-All names, clients and brands in this repo are made up.
+## The 3 questions (10 am, opening the screen)
 
-## Your task
+1. **What needs my attention right now?** The **Needs attention** panel lists open jobs that are blocked, overdue, due today or urgent, most pressing first, with a reason tag on each. Four KPI cards (total, overdue, blocked, completed) give the counts.
+2. **What is moving and what is stuck?** A status bar under the KPIs shows the split across To do, In progress, Client review, Blocked and Done. Each segment filters the list.
+3. **Who owns it and which client is affected?** Every job shows client, brand and owners (avatar plus first name). The sidebar lists each client and team member with counts; clicking one filters the page.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+## What I removed, grouped, hid and reordered
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+- **Reordered:** the table sorts by urgency by default (blocked, overdue, due today, urgent) with finished work last. Sorting by due date, priority and title is one dropdown away.
+- **Grouped:** the four reasons a job needs attention are pulled out of the table into one panel, instead of marking each row. The 22 jobs are shown 6 at a time with "Show all".
+- **Hidden behind a click:** the remaining attention items, and filters (client, status, priority, owner, overdue only). Job type is shown under the title instead of in its own column.
+- **Removed:** the placeholder navigation (Shoots, Post, Deliveries, Admin, Hiring) that led nowhere. Navigation now only contains real views and filters.
+- **Kept:** every field from the data (ID, title, client, brand, type, status, priority, owners, due date). Nothing was dropped.
+- **Why:** the old table made the reader scan 50 identical rows to find the 10 that matter. Colour is used only for meaning: red for overdue, magenta for blocked, amber for due today and urgent, green for done.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
-
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
-
-**Time:** about 5 hours in total. Take up to 5 days.
-
-**AI tools are allowed.** Add a short note on how you used them.
-
-## Run it
-
-No install needed. From this folder:
+## Run locally
 
 ```bash
 python3 -m http.server 8000
-# or: npx serve .
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Open http://localhost:8000. (Opening `index.html` directly will not load the data.) On Windows, `py -m http.server 8000` works too.
+
+## Normal, empty and overloaded states
+
+Use the **Demo data** switch at the bottom of the sidebar (or `?state=normal|empty|overloaded` in the URL).
+
+- **Normal (50):** the original JSON.
+- **Empty (0):** no jobs. Filters that match nothing also show an empty state with a "Clear all filters" button.
+- **Overloaded (250):** the 50 originals plus 4 generated batches. Generated jobs get new unique IDs (original number + 100 per batch), a "· v2…v5" title suffix, and rotated status, priority, owners and due dates taken from other real records. Client, brand and type stay as in the source job. Generation is deterministic, so every load is identical.
+
+KPIs, the status bar, the attention panel, filters and search all recompute from whichever dataset is shown. "Today" is `2026-11-20` from the JSON, and done jobs are never overdue.
+
+## Technology
+
+HTML, CSS and vanilla JavaScript (ES modules). Inline SVG icons (Lucide style), Inter font. No build step, no dependencies. Light and dark themes follow the OS on first visit and are remembered in `localStorage`.
+
+## Added fields
+
+None are added to the JSON. Derived values (overdue, due today, attention score) are calculated in the browser.
+
+## How AI tools were used
+
+AI tools were used to assist with interface exploration, implementation, and debugging. All generated code and design decisions were reviewed and tested against the original assignment requirements and dataset.
 
 ## The data
 
